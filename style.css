@@ -1,0 +1,761 @@
+/* ==========================================================
+   Fonts. The files are in public/fonts/, with their licenses.
+   Each is a "variable" font: one file covers every weight.
+   ========================================================== */
+@font-face {
+  font-family: "Fraunces";
+  src: url("/fonts/Fraunces-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;  /* show text in a fallback font while this one loads */
+}
+
+@font-face {
+  font-family: "Lora";
+  src: url("/fonts/Lora-Variable.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lora";
+  src: url("/fonts/Lora-Variable-Italic.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: italic;  /* Lora's real italic, for emphasis (instead of the browser slanting the upright) */
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Red Hat Mono";
+  src: url("/fonts/RedHatMono-Variable.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+/* ==========================================================
+   Theme: change the site's colors, fonts and width here.
+   ========================================================== */
+:root {
+  /* Colors */
+  --bg: #ffffff;             /* white */
+  --text: #343837;           /* charcoal */
+  --muted: #cf524e;          /* brick red: dates, footer */
+  --accent: #ff6163;         /* coral: links */
+  --line: #59656d;           /* slate grey: thin dividing lines */
+  --font-headline: "Fraunces", Georgia, serif;   /* page titles and headings */
+  --font-body: "Lora", Georgia, serif;            /* paragraphs */
+  --font-detail: "Red Hat Mono", ui-monospace, monospace;  /* nav, dates, footer */
+  --font-emphasis: "Lora", Georgia, serif;        /* italic words */
+  --width: 42rem;            /* width of the text column */
+  --page-pad: 1.25rem;       /* space left and right of the text, on narrow screens */
+  color-scheme: light;       /* light only, even when the visitor's computer is in dark mode */
+}
+
+/* gard'n't (/gardnt) has its own versions of the five colors. Setting them here recolors everything
+   on that page, panels included. Red is green's opposite, so the reds stay, but deeper, to be
+   readable on green. The greys lean green, to belong with the background. */
+body.gardnt {
+  --bg: #e5ffda;             /* pale green */
+  --text: #2c3a2d;           /* green-black */
+  --muted: #9c4742;          /* dusty brick */
+  --accent: #c8323f;         /* deep coral */
+  --line: #556b52;           /* moss */
+}
+
+/* Inverted: pressing i (keys.js) swaps in the exact opposite of every color above. Pictures aren't
+   drawn with these, so they stay as they are. If you change a color above, change its opposite here:
+   take each pair of digits away from ff (ff6163 -> 009e9c). */
+:root.inverted {
+  --bg: #000000;             /* black */
+  --text: #cbc7c8;           /* light grey */
+  --muted: #30adb1;          /* dusty teal */
+  --accent: #009e9c;         /* teal */
+  --line: #a69a92;           /* sand grey */
+  color-scheme: dark;        /* so scrollbars match */
+}
+
+.inverted body.gardnt {
+  --bg: #1a0025;             /* deep purple */
+  --text: #d3c5d2;           /* pale lilac */
+  --muted: #63b8bd;          /* soft teal */
+  --accent: #37cdc0;         /* bright teal */
+  --line: #aa94ad;           /* mauve */
+}
+
+/* The few things that are plain black or white, not one of the five colors */
+.inverted .logo-outline { stroke: #fff; }
+.inverted .gardnt-unlock input { background: #000; }
+.inverted .gardnt-unlock button { color: #000; }
+.inverted .place-swatch { border-color: rgb(255 255 255 / 0.15); }
+
+/* The fade between the two (in browsers too old for it, the colors just switch) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.5s;
+}
+
+/* ==========================================================
+   Layout
+   ========================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;  /* long links wrap instead of widening the page */
+}
+
+/* Header, main content and footer share one centered column.
+   (On wider screens the header moves to a sidebar: see below.) */
+header,
+main,
+footer {
+  max-width: var(--width);
+  margin: 0 auto;
+  padding: 0 var(--page-pad);
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1.25rem;
+  padding-top: 2rem;
+  padding-bottom: 2.5rem;
+  font-family: var(--font-detail);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+/* The nav's links, and the one in gard'n's title: only underlined under the mouse */
+nav a,
+.split-title a {
+  text-decoration: none;
+}
+
+nav a:hover,
+.split-title a:hover {
+  text-decoration: underline;
+}
+
+/* The link to the page you're on */
+nav a[aria-current="page"] {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+/* .site-header is the shared header (partials/header.html). 418.html has its own plain one,
+   so it gets neither the line nor the sidebar below. */
+
+/* Narrow, like a phone: a line between the nav and the page, as wide as the text. */
+@media (width < 48rem) {
+  .site-header {
+    padding-bottom: 1.5rem;  /* from the line to the page */
+  }
+
+  .site-header nav {
+    width: 100%;
+    padding-bottom: 1.5rem;  /* from the links to the line */
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+/* Wide enough: the nav becomes a sidebar on the left, and stays put as the page scrolls. */
+@media (width >= 48rem) {
+  :root {
+    --sidebar-width: 13.5rem;  /* raise it for more space on both sides of the dividing line */
+    --sidebar-pad: 3.5rem;     /* the same dial, backwards: raise it for less space there */
+    /* From the end of the longest link, /[z]eitgeist (7.65rem long), to the line.
+       The page's text starts the same distance on the other side of the line. */
+    --sidebar-gap: calc(var(--sidebar-width) - var(--sidebar-pad) - 7.65rem - 1px);
+    /* The empty space beside the page: the window, minus everything from the links to the end of the text.
+       --sidebar-share of it goes left of the links and the rest goes right of the text, so both
+       sides shrink together. The links never get closer than 1.25rem to the edge. */
+    --sidebar-share: 0.4;
+    --sidebar-space: calc(100vw - (var(--sidebar-width) - var(--sidebar-pad) + var(--sidebar-gap) + var(--width) - 2 * var(--page-pad)));
+    --sidebar-left: calc(max(1.25rem, var(--sidebar-share) * var(--sidebar-space)) - var(--sidebar-pad));
+  }
+
+  .site-header {
+    position: fixed;
+    left: var(--sidebar-left);
+    top: 4.5rem;       /* where the dividing line starts */
+    width: var(--sidebar-width);
+    min-height: 67vh;  /* how far down the dividing line goes */
+    padding: 3rem 0 0 var(--sidebar-pad);  /* the first number is how far below the line's top the links start */
+    border-right: 1px solid var(--line);
+  }
+
+  .site-header nav {
+    flex-direction: column;
+    gap: 0.6rem;       /* space between the links */
+  }
+
+  .site-header ~ :is(main, footer) {
+    max-width: calc(var(--width) - var(--page-pad) + var(--sidebar-gap));  /* keeps the text as wide as without a sidebar */
+    margin-left: calc(var(--sidebar-left) + var(--sidebar-width));         /* starts at the dividing line */
+    padding-left: var(--sidebar-gap);
+  }
+
+  .site-header ~ main {
+    padding-top: 7rem;  /* space above the page title */
+  }
+}
+
+footer {
+  padding-top: 3rem;
+  padding-bottom: 4.5rem;  /* room for the /[p]lace switch in the corner */
+}
+
+/* ==========================================================
+   Text and images
+   ========================================================== */
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  font-family: var(--font-headline);
+  font-weight: 400;  /* Fraunces looks heavy at regular weight; 300 is light (headings are bold by default) */
+  font-variation-settings: "SOFT" 100, "WONK" 0;  /* Fraunces's dials: softest corners, no wonky letters */
+}
+
+h1 {
+  font-size: 2rem;
+  margin: 0 0 1rem;
+}
+
+em,
+i {
+  font-family: var(--font-emphasis);
+}
+
+a {
+  color: var(--accent);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* A picture with a caption under it */
+figure {
+  margin: 1.5rem 0;
+}
+
+/* Small print: the footer, captions, now's "last updated", thoughts' dates, gard'n't's password note */
+footer,
+figcaption,
+.updated,
+.thought-meta,
+.gardnt-note {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-family: var(--font-detail);
+}
+
+pre {
+  overflow-x: auto;
+}
+
+/* ==========================================================
+   Pages
+   ========================================================== */
+
+/* hello: logos standing in for the names of sites, sized to sit in a line of text */
+.logo {
+  height: 1.1em;
+  vertical-align: -0.2em;
+  fill: var(--accent);
+}
+
+/* The conner 2 logo: a little taller than the others, with a black outline */
+.logo-ii {
+  height: 1.3em;
+  vertical-align: -0.3em;
+}
+
+.logo-outline {
+  fill: none;
+  stroke: #000;
+  stroke-width: 20;
+}
+
+/* zeitgeist: dropdowns, each with a doodle that changes when it opens */
+.drop {
+  margin: 0.6rem 0;
+}
+
+.drop summary {
+  display: flex;  /* this also hides the browser's own triangle... */
+  align-items: center;
+  gap: 0.5em;
+  width: fit-content;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.drop summary::-webkit-details-marker {
+  display: none;  /* ...except in older Safaris */
+}
+
+.drop summary h3 {
+  margin: 0;
+  font-size: 1em;
+}
+
+.drop summary:hover h3 {
+  color: var(--accent);
+}
+
+.drop > ul {
+  margin: 0.5rem 0 1.5rem;
+}
+
+/* The doodles: lab/doodles.py draws them, on a 48 x 48 grid (stroke widths are in squares of it).
+   Each has a "shut" and an "opened" version of whatever changes. */
+.doodle {
+  flex: none;
+  width: 1.25em;  /* 1.25 times the size of the word beside it */
+  height: 1.25em;
+  overflow: visible;
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.drop[open] .shut,
+.drop:not([open]) .opened {
+  display: none;
+}
+
+.doodle .dark { fill: var(--text); }
+.doodle .coral { fill: var(--accent); stroke: var(--accent); }
+.doodle .handle { stroke: var(--accent); stroke-width: 3.6; }
+.doodle .beam { stroke-width: 5; }
+
+/* A row of movie posters, just under 4 lines of text tall. Each covers the right edge of the one before,
+   and hovering slides a poster out to the left, like a record from its sleeve. */
+.posters {
+  --poster-width: 4.2em;
+  --poster-overlap: calc(var(--poster-width) * 0.2);
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 0.5em;
+  margin: 0.5rem 0 0.75rem;
+  padding-right: var(--poster-overlap);
+}
+
+.posters a {
+  width: var(--poster-width);
+  margin-right: calc(-1 * var(--poster-overlap));
+  position: relative;  /* so the nudges below work */
+}
+
+/* Nudge each one a hair (1 to 2 pixels, and under 2 degrees), as if set down by hand.
+   An eighth poster starts over from the first. */
+.posters a:nth-child(7n+1) { top: 0.06em; rotate: -1.4deg; }
+.posters a:nth-child(7n+2) { top: -0.1em; left: 0.06em; rotate: 1.1deg; }
+.posters a:nth-child(7n+3) { top: 0.03em; left: -0.06em; rotate: -0.7deg; }
+.posters a:nth-child(7n+4) { top: 0.12em; left: 0.04em; rotate: 1.9deg; }
+.posters a:nth-child(7n+5) { top: -0.05em; left: -0.05em; rotate: -1.8deg; }
+.posters a:nth-child(7n+6) { top: 0.09em; left: 0.07em; rotate: 0.8deg; }
+.posters a:nth-child(7n+7) { top: -0.11em; left: -0.03em; rotate: 1.5deg; }
+
+.posters img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  outline: 1px solid var(--bg);  /* keeps dark posters apart */
+  transition: translate 0.15s ease-out;
+}
+
+.posters a:focus-visible {
+  outline: none;  /* the poster gets one instead */
+}
+
+.posters a:is(:hover, :focus-visible) img {
+  translate: calc(-1 * var(--poster-overlap) - 6px);  /* far enough to show all of it, outline included */
+  outline: 2px solid var(--accent);
+}
+
+/* gard'n: the title on the left, and the link to gard'n't at the right edge of the column */
+.split-title {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* gard'n: one block per thought, written by bin/gardn */
+.thought {
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.thought-meta {
+  margin: 0 0 0.5rem;
+}
+
+.thought-meta a {
+  color: inherit;
+}
+
+.thought > :last-child {
+  margin-bottom: 0;
+}
+
+.empty {
+  color: var(--muted);
+}
+
+/* gard'n't: the password box (its colors are at the top, under Theme) */
+.gardnt-unlock {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-family: var(--font-detail);
+}
+
+.gardnt-unlock[hidden] {
+  display: none;  /* display: flex above would otherwise beat the hidden attribute */
+}
+
+.gardnt-unlock input {
+  flex: 0 1 16rem;
+  background: #fff;
+}
+
+.gardnt-unlock button {
+  color: #fff;
+}
+
+/* Text boxes and their buttons: gard'n't's password, and /[p]lace's name */
+.gardnt-unlock input,
+#place-name {
+  min-width: 0;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--text);
+  font: inherit;
+}
+
+.gardnt-unlock button,
+#place-submit {
+  padding: 0.35rem 1rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+.gardnt-unlock p {
+  flex-basis: 100%;  /* a line of its own */
+}
+
+.gardnt-note {
+  margin: 0;
+}
+
+/* Extra blank lines in a thought (bin/gardn): each adds one line of space.
+   The paragraph gap already gives 1em, so this tops it up. */
+.thought-gap {
+  height: calc(var(--lines) * 1.6em - 1em);
+}
+
+/* Checkbox lists ("- [ ]" in a thought): the box replaces the bullet. */
+.task-list-item {
+  list-style: none;
+}
+
+.task-list-item input {
+  margin: 0 0.4em 0 -1.3em;
+}
+
+/* Footnotes in thoughts: the .footnote style below already draws the dividing line */
+.thought .footnote hr {
+  display: none;
+}
+
+/* Tables in thoughts */
+.thought table {
+  border-collapse: collapse;
+}
+
+.thought th,
+.thought td {
+  padding: 0.2rem 0.75rem 0.2rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+/* Wide display math scrolls sideways instead of widening the page. */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Footnotes: small and quiet, below a thin line */
+.footnote {
+  margin-top: 3rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+/* Keep superscripts from pushing their line apart */
+sup {
+  line-height: 0;
+}
+
+sup a {
+  text-decoration: none;
+}
+
+/* ==========================================================
+   /[p]lace: the shared canvas (public/place.js)
+   ========================================================== */
+:root {
+  --place-fade: 0.1;         /* how strongly the canvas shows behind the page */
+  --place-page-fade: 0.12;   /* how strongly the page shows behind the canvas, while placing */
+  --place-speed: 0.45s;      /* how long the flip takes */
+}
+
+/* One canvas, behind every page. place.js sizes it to cover the window and
+   positions it (the transform); it stays put when you flip, and only fades. */
+#place-canvas {
+  position: fixed;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;       /* place.js's zoom scales from the top-left corner */
+  image-rendering: pixelated;  /* sharp squares, not a blur */
+  opacity: var(--place-fade);
+  z-index: -1;
+  pointer-events: none;
+  transition: opacity var(--place-speed) ease;
+}
+
+/* Moves are instant (a page loading, a drag, a zoom), except the trip home after
+   placing: place.js adds "gliding" for that, so it unzooms smoothly as it fades. */
+#place-canvas.gliding {
+  transition: opacity var(--place-speed) ease, transform var(--place-speed) ease;
+}
+
+body > header,
+body > main,
+body > footer {
+  transition: opacity var(--place-speed) ease;
+}
+
+/* Flipped: the page fades to a faint ghost, the canvas comes forward at full strength. */
+body.placing {
+  overflow: hidden;
+}
+
+body.placing > header,
+body.placing > main,
+body.placing > footer {
+  opacity: var(--place-page-fade);
+}
+
+body.placing #place-canvas {
+  opacity: 1;
+  z-index: 5;
+  pointer-events: auto;
+  touch-action: none;  /* fingers slide the canvas, not the page */
+  cursor: crosshair;
+  box-shadow: 0 0 0 1px var(--line);  /* shows the edge if you slide past it */
+}
+
+/* Outlines for the pixel under the mouse and the one you picked */
+#place-cursor,
+#place-selection {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 6;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 2px var(--text);
+}
+
+#place-selection {
+  box-shadow: inset 0 0 0 2px var(--accent), 0 0 0 1px var(--bg);
+}
+
+#place-tip {
+  position: fixed;
+  z-index: 7;
+  pointer-events: none;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  background: var(--text);
+  color: var(--bg);
+  font: 0.8rem/1.3 var(--font-detail);
+  white-space: nowrap;
+}
+
+/* The panel: colors, name, place. Only shows while flipped. */
+#place-panel {
+  position: fixed;
+  z-index: 20;
+  left: 50%;
+  bottom: 1rem;
+  translate: -50% 0;
+  width: min(34rem, calc(100% - 2rem));
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.8rem 1rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgb(0 0 0 / 0.12);
+  font-family: var(--font-detail);
+  font-size: 0.875rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--place-speed) ease, visibility 0s linear var(--place-speed);
+}
+
+body.placing #place-panel {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--place-speed) ease;
+}
+
+.place-top {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+}
+
+.place-status {
+  flex: 1;
+  margin: 0;
+}
+
+.place-about summary {
+  list-style: none;
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.place-about summary::-webkit-details-marker {
+  display: none;
+}
+
+.place-about p {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: calc(100% + 0.5rem);
+  margin: 0;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.place-palette {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  gap: 3px;
+}
+
+.place-swatch {
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid rgb(0 0 0 / 0.15);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.place-swatch[aria-pressed="true"] {
+  outline: 2px solid var(--text);
+  outline-offset: 1px;
+}
+
+.place-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+#place-name {
+  flex: 1;
+  background: var(--bg);
+}
+
+#place-submit {
+  color: var(--bg);
+}
+
+#place-submit:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+#place-turnstile:empty {
+  display: none;
+}
+
+/* The switch in the corner */
+#place-toggle {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 30;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--muted);
+  font: 0.875rem var(--font-detail);
+  cursor: pointer;
+}
+
+#place-toggle:hover {
+  color: var(--accent);
+}
+
+/* Narrower screens: lift the panel above the switch, and stack the colors 8 wide. */
+@media (max-width: 52rem) {
+  #place-panel {
+    bottom: 3.5rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .place-palette {
+    grid-template-columns: repeat(8, 1fr);
+  }
+}
+
+/* Visitors who've asked their computer for less motion get instant changes, everywhere.
+   (!important, so it wins no matter what a rule above says.) */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}

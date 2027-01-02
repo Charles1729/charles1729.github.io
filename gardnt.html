@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.png">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/keys.js"></script>
+  <script src="/gardnt.js" defer></script>
+  <title>gard'n't · Charles Zhang</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+        integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+          integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
+          integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+</head>
+<body class="gardnt">
+  <header class="site-header">
+    <nav>
+      <a href="/zeitgeist" aria-keyshortcuts="z">/[z]eitgeist</a>
+      <a href="/hello" aria-keyshortcuts="h">/[h]ello</a>
+      <a href="/" aria-keyshortcuts="a">/[a]bout</a>
+      <a href="/now" aria-keyshortcuts="n">/[n]ow</a>
+      <a href="/gardn" aria-keyshortcuts="g">/[g]ard'n</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>gard'n't</h1>
+    <p>for my slightly more private spaghetti i throw at the wall.</p>
+    <form id="gardnt-unlock" class="gardnt-unlock" hidden>
+      <p>if you think you should have access to this, <a href="/hello">reach out!</a>  otherwise, if you know me well enough, there's a chance you might be able to guess it.  (hint: it's a bit esoteric)</p>
+      <input id="gardnt-password" type="password" autocomplete="current-password" aria-label="password" placeholder="password">
+      <button type="submit">enter</button>
+      <p id="gardnt-note" class="gardnt-note" aria-live="polite"></p>
+    </form>
+    <div id="gardnt-thoughts" hidden></div>
+  </main>
+
+  <footer>
+    <p>© 2026 Charles Zhang</p>
+  </footer>
+</body>
+</html>
